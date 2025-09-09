@@ -88,18 +88,3 @@ Citation: Google Research. *MoveNet: Ultra Fast and Accurate Pose Detection Mode
 
 ---
 
-## Visual Overview (Mermaid)
-```mermaid
-flowchart TD
-  A[CameraX YUV frames] --> B[Pose Model (MoveNet/BlazePose)]
-  B --> C[Features: torso angle, Δy, velocity, stillness]
-  C --> D{≥2 cues?}
-  D -- yes --> E[Fall candidate (t₀)]
-  E --> F{Wear OS available?}
-  F -- yes --> G[IMU window: |a| spike, |ω|, stillness]
-  G --> H[Fuse → high confidence]
-  F -- no --> H
-  H --> I[10–15s 'I'm OK?' dialog]
-  I -- cancel --> J[Resume monitoring]
-  I -- no response --> K[SMS + GPS to contacts]
-
